@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR" class="theme-init">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#718a7b" />
+    <meta name="description" content="Encontre um psicólogo que faça sentido para você. Triagem gratuita, profissionais com CRP verificado." />
+    <title>O Vínculo — encontre o psicólogo ideal para você</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Aplica o tema ANTES do primeiro paint. Sem isso, a página pinta
+      // clara, o React monta, a classe .dark entra e todas as transições
+      // de cor (duration-500/700) animam na frente do usuário.
+      // A classe .theme-init suprime transições até o primeiro frame.
+      (function () {
+        try {
+          var saved = localStorage.getItem('vinculo-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var enabled = saved ? saved === 'dark' : prefersDark
+          document.documentElement.classList.toggle('dark', enabled)
+        } catch (e) {
+          /* localStorage indisponível: segue no tema claro */
+        }
+      })()
+    </script>
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>
